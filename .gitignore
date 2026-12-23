@@ -1,0 +1,32 @@
+﻿.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+.dart_tool/
+build/
+.idea/
+*.iml
+local.properties
+screenshot.png
+
+# Apple signing material and Firebase iOS config: never commit
+*.p12
+*.mobileprovision
+*.cer
+*.certSigningRequest
+ExportOptions.plist
+
+# Node tools
+tools/rules-test/node_modules/
+firestore-debug.log
+
+firebase-debug.log
+ui-debug.log
+
+# local API key files
+Api.env*
+*.env.txt

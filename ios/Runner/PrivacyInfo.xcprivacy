@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The app does not track people and shows no ads. -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<!-- Nothing is collected by the app itself in this build: the plan, family,
+	     recipes and address stay on the device. When sign-in is switched on for
+	     iOS (Firebase), add the e-mail address and the user id here, and in the
+	     App Privacy answers (see docs/legal-data-map.md). -->
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<!-- shared_preferences keeps the app's own settings in UserDefaults.
+	     CA92.1: read and write information only for the app itself. -->
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

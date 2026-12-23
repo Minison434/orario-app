@@ -1,0 +1,224 @@
+rules_version = '2';
+
+// Family groups. The same permission matrix as lib/features/family_group/domain/family_group.dart:
+//   owner:  view, mark purchased, edit plan and budget, invite, manage members, delete group
+//   member: view, mark purchased, edit plan and budget, leave
+//   guest:  view, leave
+//   child:  view, mark purchased, leave (no plan or budget changes)
+// Everything that is not allowed here is denied. Data model: docs/firestore-model.md
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function memberPath(g, uid) {
+      return /databases/$(database)/documents/groups/$(g)/members/$(uid);
+    }
+
+    function isMember(g) {
+      return signedIn() && exists(memberPath(g, request.auth.uid));
+    }
+
+    function roleOf(g) {
+      return get(memberPath(g, request.auth.uid)).data.role;
+    }
+
+    function isOwner(g) {
+      return isMember(g) && roleOf(g) == 'owner';
+    }
+
+    // Owner and member change the plan and the budget.
+    function canEdit(g) {
+      return isMember(g) && roleOf(g) in ['owner', 'member'];
+    }
+
+    // Owner, member and child mark lines as bought.
+    function canMark(g) {
+      return isMember(g) && roleOf(g) in ['owner', 'member', 'child'];
+    }
+
+    // Shape of the group data. The ids and fields are those of the app
+    // (see docs/firestore-model.md); anything else is refused.
+    function validPlanId(id) {
+      return id.matches('^[A-Za-z0-9-]{1,40}$');
+    }
+
+    function validPlanEntry(d) {
+      return d.keys().hasOnly(['date', 'meal', 'recipe', 'portions', 'batch'])
+        && d.keys().hasAll(['date', 'meal', 'recipe', 'portions'])
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.meal in ['breakfast', 'lunch', 'dinner', 'snack']
+        && d.recipe is string && d.recipe.matches('^[A-Za-z0-9_-]{1,64}$')
+        && d.portions is int && d.portions >= 1 && d.portions <= 99
+        && (!('batch' in d) || (d.batch is string && d.batch.matches('^[A-Za-z0-9_@-]{1,80}$')));
+    }
+
+    function validBudget(d) {
+      return d.keys().hasOnly(['period', 'kopecks'])
+        && d.keys().hasAll(['period', 'kopecks'])
+        && d.period in ['day', 'week', 'month']
+        && d.kopecks is int && d.kopecks > 0 && d.kopecks <= 100000000000;
+    }
+
+    // A list line: "20261012-20261018|ingredientId|mass" (period, product, measure).
+    function validShoppingKey(id) {
+      return id.matches('^[0-9]{8}-[0-9]{8}[|][A-Za-z0-9_-]{1,64}[|](mass|volume|count)$');
+    }
+
+    function validShoppingMark(d) {
+      return d.keys().hasOnly(['purchased']) && d.purchased is bool;
+    }
+
+    // The owner role can never be given by an invitation or by changing a role.
+    function assignableRole(r) {
+      return r in ['member', 'guest', 'child'];
+    }
+
+    // Where is my group: a pointer that only the person reads and writes about
+    // themselves (Firestore cannot ask "in which groups am I" across groups).
+    // It can point only to a group where the person is a member, so it never
+    // reveals or grants anything: access still comes from the membership.
+    match /users/{uid} {
+      allow read, delete: if signedIn() && uid == request.auth.uid;
+
+      allow create, update: if signedIn()
+        && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['groupId'])
+        && request.resource.data.groupId is string
+        && request.resource.data.groupId.matches('^[A-Za-z0-9]{1,64}$')
+        && existsAfter(memberPath(request.resource.data.groupId, uid));
+    }
+
+    match /groups/{g} {
+      allow read: if isMember(g);
+
+      // The creator becomes the owner (the owner member is created in the same batch).
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ownerId', 'createdAt'])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isOwner(g);
+
+      match /members/{uid} {
+        allow read: if isMember(g);
+
+        // 1) The creator of the group becomes its owner.
+        // 2) A person joins through an invitation that is accepted in the same batch.
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['role', 'inviteId'])
+          && (
+            (
+              request.resource.data.role == 'owner'
+              && !('inviteId' in request.resource.data)
+              && !exists(/databases/$(database)/documents/groups/$(g))
+              && getAfter(/databases/$(database)/documents/groups/$(g)).data.ownerId == uid
+            ) || (
+              assignableRole(request.resource.data.role)
+              && request.resource.data.inviteId is string
+              && get(/databases/$(database)/documents/groups/$(g)/invites/$(request.resource.data.inviteId)).data.status == 'pending'
+              && get(/databases/$(database)/documents/groups/$(g)/invites/$(request.resource.data.inviteId)).data.expiresAt > request.time
+              && get(/databases/$(database)/documents/groups/$(g)/invites/$(request.resource.data.inviteId)).data.role == request.resource.data.role
+              && getAfter(/databases/$(database)/documents/groups/$(g)/invites/$(request.resource.data.inviteId)).data.status == 'accepted'
+              && getAfter(/databases/$(database)/documents/groups/$(g)/invites/$(request.resource.data.inviteId)).data.acceptedBy == uid
+            )
+          );
+
+        // Only the owner changes a role, only of a non-owner, never to owner.
+        allow update: if isOwner(g)
+          && resource.data.role != 'owner'
+          && assignableRole(request.resource.data.role)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']);
+
+        // A member sets or clears only their own display name (1-30 characters,
+        // removing the field clears it). Nothing else in the document changes.
+        allow update: if signedIn()
+          && uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          && (
+            !('name' in request.resource.data)
+            || (
+              request.resource.data.name is string
+              && request.resource.data.name.size() >= 1
+              && request.resource.data.name.size() <= 30
+            )
+          );
+
+        // Leave (not the owner), or the owner removes somebody. The owner document
+        // goes away only together with the whole group.
+        allow delete: if (
+            signedIn() && uid == request.auth.uid && resource.data.role != 'owner'
+          ) || (
+            isOwner(g)
+            && (
+              resource.data.role != 'owner'
+              || !existsAfter(/databases/$(database)/documents/groups/$(g))
+            )
+          );
+      }
+
+      // An invitation is found by its secret random id (get), the list is for the owner.
+      match /invites/{i} {
+        allow get: if signedIn();
+        allow list: if isOwner(g);
+
+        allow create: if isOwner(g)
+          && request.resource.data.keys().hasOnly(['role', 'createdAt', 'expiresAt', 'status', 'invitedBy'])
+          && assignableRole(request.resource.data.role)
+          && request.resource.data.status == 'pending'
+          && request.resource.data.invitedBy == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.expiresAt > request.time
+          && request.resource.data.expiresAt <= request.time + duration.value(30, 'd');
+
+        allow update: if signedIn()
+          && resource.data.status == 'pending'
+          && (
+            // The owner revokes.
+            (
+              isOwner(g)
+              && request.resource.data.status == 'revoked'
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            ) || (
+              // The invited person accepts or declines, before the invitation expires.
+              resource.data.expiresAt > request.time
+              && request.resource.data.status in ['accepted', 'declined']
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'acceptedBy'])
+              && (request.resource.data.status == 'declined' || request.resource.data.acceptedBy == request.auth.uid)
+            )
+          );
+
+        allow delete: if isOwner(g);
+      }
+
+      // Plan: one document per planned dish, the id is the id of the entry in the app.
+      // Everybody in the group reads, owner and member write; the shape is checked.
+      match /plan/{d} {
+        allow read: if isMember(g);
+        allow create, update: if canEdit(g) && validPlanId(d) && validPlanEntry(request.resource.data);
+        allow delete: if canEdit(g);
+      }
+
+      // Budget: a single document "main", one amount for one period.
+      match /budget/{d} {
+        allow read: if isMember(g);
+        allow create, update: if canEdit(g) && d == 'main' && validBudget(request.resource.data);
+        allow delete: if canEdit(g) && d == 'main';
+      }
+
+      // "Bought" marks: one document per list line, only the field "purchased".
+      // Owner, member and child mark (the child can not change anything else, because
+      // there is nothing else); the guest only reads. Unmarking sets false, so the
+      // child never needs to delete. Only owner and member remove stale documents.
+      match /shopping/{d} {
+        allow read: if isMember(g);
+        allow create, update: if canMark(g) && validShoppingKey(d) && validShoppingMark(request.resource.data);
+        allow delete: if canEdit(g);
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redrawn every 6 hours and shortly after midnight (an alarm set by the provider) too,
+     so that an outdated list stops being shown. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:updatePeriodMillis="21600000"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/shopping_widget"
+    android:previewLayout="@layout/shopping_widget_preview"
+    tools:targetApi="31"
+    android:description="@string/widget_description" />

@@ -1,0 +1,150 @@
+import 'dart:ui' show Color;
+
+/// How a product looks when it is visible on a dish.
+enum PieceShape {
+  /// Never drawn as a piece (salt, oil, flour and the like).
+  none,
+  cube,
+  slice,
+  wedge,
+  strip,
+  ring,
+  leaf,
+  chunk,
+  crumb,
+  grain,
+  bean,
+  pea,
+  floret,
+  mushroom,
+  noodle,
+  berry,
+  nut,
+  egg,
+}
+
+/// The colour and shape of one product.
+class IngredientLook {
+  const IngredientLook(this.color, this.shape, this.tint, [this.accent]);
+
+  /// Main (inner) colour.
+  final Color color;
+  final PieceShape shape;
+
+  /// How strongly the product colours a soup or a sauce, per gram.
+  final double tint;
+
+  /// Skin or rind colour of cut products; null when there is none.
+  final Color? accent;
+}
+
+/// Used for products the app does not know (added by the person).
+const unknownLook = IngredientLook(Color(0xFFC9A66B), PieceShape.chunk, 0.3);
+
+IngredientLook lookOf(String id) => ingredientLooks[id] ?? unknownLook;
+
+const ingredientLooks = <String, IngredientLook>{
+  'potato': IngredientLook(Color(0xFFEFD48A), PieceShape.cube, 0.15, Color(0xFFC79A55)),
+  'onion': IngredientLook(Color(0xFFF1E3C4), PieceShape.ring, 0.1, Color(0xFFC9925A)),
+  'carrot': IngredientLook(Color(0xFFE8822E), PieceShape.slice, 1.4, Color(0xFFC9631C)),
+  'beet': IngredientLook(Color(0xFF8E1F42), PieceShape.strip, 12),
+  'cabbage': IngredientLook(Color(0xFFDCE4B0), PieceShape.strip, 0.15, Color(0xFFAFC077)),
+  'tomato': IngredientLook(Color(0xFFD9442F), PieceShape.wedge, 3, Color(0xFFB02A1C)),
+  'cucumber': IngredientLook(Color(0xFFCFE3A4), PieceShape.slice, 0.3, Color(0xFF4F7A34)),
+  'bell_pepper': IngredientLook(Color(0xFFE0562C), PieceShape.strip, 1.2, Color(0xFFF0B22C)),
+  'garlic': IngredientLook(Color(0xFFF3EBD6), PieceShape.none, 0.05),
+  'dill': IngredientLook(Color(0xFF4C7A32), PieceShape.none, 0.2),
+  'parsley': IngredientLook(Color(0xFF4F8A36), PieceShape.leaf, 0.2),
+  'mushrooms': IngredientLook(Color(0xFFCBA57E), PieceShape.mushroom, 1.2, Color(0xFF8E6443)),
+  'zucchini': IngredientLook(Color(0xFFE4E7A8), PieceShape.slice, 0.4, Color(0xFF5E8A3A)),
+  'apple': IngredientLook(Color(0xFFF6E3B0), PieceShape.wedge, 0.3, Color(0xFFC0412F)),
+  'lemon': IngredientLook(Color(0xFFF7DC55), PieceShape.wedge, 0.3, Color(0xFFE5B81E)),
+  'banana': IngredientLook(Color(0xFFF5E2A2), PieceShape.slice, 0.5, Color(0xFFE3C572)),
+  'milk': IngredientLook(Color(0xFFF7F0DF), PieceShape.none, 0.6),
+  'kefir': IngredientLook(Color(0xFFF5F0E2), PieceShape.none, 0.6),
+  'sour_cream': IngredientLook(Color(0xFFF8F3E6), PieceShape.none, 0.7),
+  'butter': IngredientLook(Color(0xFFF7D96C), PieceShape.none, 0.3),
+  'cheese': IngredientLook(Color(0xFFF2BE45), PieceShape.strip, 0.8),
+  'cottage_cheese': IngredientLook(Color(0xFFF6EFD9), PieceShape.crumb, 0.5),
+  'egg': IngredientLook(Color(0xFFF2B632), PieceShape.egg, 0.4, Color(0xFFFBF7EA)),
+  'chicken_fillet': IngredientLook(Color(0xFFD9A868), PieceShape.chunk, 0.15),
+  'minced_meat': IngredientLook(Color(0xFF8D5134), PieceShape.crumb, 0.6),
+  'pork': IngredientLook(Color(0xFFAE6E49), PieceShape.chunk, 0.2),
+  'hake': IngredientLook(Color(0xFFF0E2C8), PieceShape.chunk, 0.1, Color(0xFFD9A35C)),
+  'rice': IngredientLook(Color(0xFFF5EDD8), PieceShape.grain, 0.1),
+  'buckwheat': IngredientLook(Color(0xFF9C6432), PieceShape.grain, 0.8),
+  'pasta': IngredientLook(Color(0xFFEFC566), PieceShape.noodle, 0.2),
+  'oats': IngredientLook(Color(0xFFDFC394), PieceShape.grain, 0.8),
+  'flour': IngredientLook(Color(0xFFF2E7CD), PieceShape.none, 0.05),
+  'sugar': IngredientLook(Color(0xFFFAF7F0), PieceShape.none, 0),
+  'salt': IngredientLook(Color(0xFFF8F8F6), PieceShape.none, 0),
+  'black_pepper': IngredientLook(Color(0xFF4A3B30), PieceShape.none, 0),
+  'sunflower_oil': IngredientLook(Color(0xFFE9B93A), PieceShape.none, 0),
+  'tomato_paste': IngredientLook(Color(0xFFB8321F), PieceShape.none, 14),
+  'canned_beans': IngredientLook(Color(0xFF93392E), PieceShape.bean, 1),
+  'canned_corn': IngredientLook(Color(0xFFF4C430), PieceShape.pea, 0.4),
+  'lentils': IngredientLook(Color(0xFFD9752F), PieceShape.grain, 3),
+  'bay_leaf': IngredientLook(Color(0xFF6F7F3F), PieceShape.none, 0),
+  'baking_powder': IngredientLook(Color(0xFFF6F4EC), PieceShape.none, 0),
+  'bread': IngredientLook(Color(0xFFE9C68A), PieceShape.cube, 0.2, Color(0xFFB0732F)),
+  'frozen_peas': IngredientLook(Color(0xFF7DA83C), PieceShape.pea, 0.8),
+  'burger_bun': IngredientLook(Color(0xFFD99A45), PieceShape.none, 0.1),
+  'lettuce': IngredientLook(Color(0xFF8DB84A), PieceShape.leaf, 0.5, Color(0xFF5E8F2E)),
+  'ginger': IngredientLook(Color(0xFFE4CB8E), PieceShape.none, 0.2),
+  'soy_sauce': IngredientLook(Color(0xFF6B3517), PieceShape.none, 5),
+  'egg_noodles': IngredientLook(Color(0xFFF0C45A), PieceShape.noodle, 0.2),
+  'cornstarch': IngredientLook(Color(0xFFF7F3E6), PieceShape.none, 0),
+  'honey': IngredientLook(Color(0xFFDD9A1E), PieceShape.none, 1.5),
+  'sausages': IngredientLook(Color(0xFFD08066), PieceShape.slice, 0.2, Color(0xFFAF503C)),
+  'boiled_sausage': IngredientLook(Color(0xFFE8A397), PieceShape.cube, 0.2, Color(0xFFCB7468)),
+  'ham': IngredientLook(Color(0xFFDD8A80), PieceShape.cube, 0.2, Color(0xFFBE6259)),
+  'bacon': IngredientLook(Color(0xFFB04C3A), PieceShape.strip, 0.3, Color(0xFFF0CDA8)),
+  'chicken_breast': IngredientLook(Color(0xFFE0B57A), PieceShape.chunk, 0.15),
+  'chicken_drumsticks': IngredientLook(Color(0xFFBC7533), PieceShape.chunk, 0.2),
+  'beef': IngredientLook(Color(0xFF7B4230), PieceShape.chunk, 0.5),
+  'chicken_liver': IngredientLook(Color(0xFF70382A), PieceShape.chunk, 0.8),
+  'crab_sticks': IngredientLook(Color(0xFFF7EFE6), PieceShape.cube, 0.2, Color(0xFFD8503A)),
+  'tuna': IngredientLook(Color(0xFFC3987C), PieceShape.crumb, 0.3),
+  'herring': IngredientLook(Color(0xFFB9A79C), PieceShape.strip, 0.2, Color(0xFF66747C)),
+  'yogurt': IngredientLook(Color(0xFFF6F1E4), PieceShape.none, 0.7),
+  'cream': IngredientLook(Color(0xFFF8EFD8), PieceShape.none, 0.8),
+  'mozzarella': IngredientLook(Color(0xFFF8F2E2), PieceShape.slice, 0.4),
+  'brynza': IngredientLook(Color(0xFFF7F3E7), PieceShape.cube, 0.4),
+  'processed_cheese': IngredientLook(Color(0xFFF2D687), PieceShape.none, 0.8),
+  'mayonnaise': IngredientLook(Color(0xFFF5ECC8), PieceShape.none, 0.6),
+  'semolina': IngredientLook(Color(0xFFF2E3B8), PieceShape.grain, 0.8),
+  'millet': IngredientLook(Color(0xFFE9BC45), PieceShape.grain, 1.5),
+  'pearl_barley': IngredientLook(Color(0xFFD5BC92), PieceShape.grain, 0.3),
+  'breadcrumbs': IngredientLook(Color(0xFFD59A4C), PieceShape.none, 0.2),
+  'vinegar': IngredientLook(Color(0xFFEFEADB), PieceShape.none, 0),
+  'mustard': IngredientLook(Color(0xFFD4A51F), PieceShape.none, 1),
+  'ketchup': IngredientLook(Color(0xFFBE2E22), PieceShape.none, 6),
+  'pickled_cucumbers': IngredientLook(Color(0xFFB7BE66), PieceShape.slice, 0.3, Color(0xFF6E7A2C)),
+  'green_peas': IngredientLook(Color(0xFF8CAB43), PieceShape.pea, 0.5),
+  'chickpeas': IngredientLook(Color(0xFFDDBA72), PieceShape.bean, 1.5),
+  'yeast': IngredientLook(Color(0xFFD9C29A), PieceShape.none, 0),
+  'cocoa': IngredientLook(Color(0xFF5A3220), PieceShape.none, 16),
+  'cinnamon': IngredientLook(Color(0xFF9A5A2A), PieceShape.none, 4),
+  'paprika': IngredientLook(Color(0xFFB9421F), PieceShape.none, 9),
+  'raisins': IngredientLook(Color(0xFF5B3224), PieceShape.berry, 0.3),
+  'walnuts': IngredientLook(Color(0xFFAD7A48), PieceShape.nut, 0.4),
+  'jam': IngredientLook(Color(0xFF8E1F30), PieceShape.none, 6),
+  'lavash': IngredientLook(Color(0xFFEBCF98), PieceShape.none, 0.1),
+  'toast_bread': IngredientLook(Color(0xFFF0D7A2), PieceShape.cube, 0.2, Color(0xFFB97C35)),
+  'baguette': IngredientLook(Color(0xFFEBC789), PieceShape.none, 0.1),
+  'cauliflower': IngredientLook(Color(0xFFF1E6C6), PieceShape.floret, 0.5),
+  'broccoli': IngredientLook(Color(0xFF5E8C3A), PieceShape.floret, 5),
+  'eggplant': IngredientLook(Color(0xFFD9C79A), PieceShape.slice, 1.2, Color(0xFF4E2A4C)),
+  'pumpkin': IngredientLook(Color(0xFFEA8B21), PieceShape.cube, 6),
+  'radish': IngredientLook(Color(0xFFF6EDEA), PieceShape.slice, 0.3, Color(0xFFC43358)),
+  'spring_onion': IngredientLook(Color(0xFF6E9C3A), PieceShape.ring, 0.3),
+  'frozen_berries': IngredientLook(Color(0xFF8B2350), PieceShape.berry, 9),
+  'tortilla': IngredientLook(Color(0xFFEBCD94), PieceShape.none, 0.1),
+  'curry_powder': IngredientLook(Color(0xFFD9960F), PieceShape.none, 14),
+  'lasagna_sheets': IngredientLook(Color(0xFFEDC468), PieceShape.none, 0.1),
+  'feta': IngredientLook(Color(0xFFF8F4E8), PieceShape.cube, 0.4),
+  'chili_flakes': IngredientLook(Color(0xFFB72F1A), PieceShape.none, 1),
+  'ladyfingers': IngredientLook(Color(0xFFE6B970), PieceShape.none, 0.2),
+  'rice_paper': IngredientLook(Color(0xFFF2E9D2), PieceShape.none, 0.05),
+  'instant_noodles': IngredientLook(Color(0xFFF2CC62), PieceShape.noodle, 0.2),
+};

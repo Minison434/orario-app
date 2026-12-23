@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- These resources are looked up by name, so shrinking must not remove them.
+     default_web_client_id and the google_* / gcm / project_id strings come from
+     google-services.json and are read by name by Google sign-in and Firebase. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_timer,@raw/timer_done,@string/timer_channel_name,@string/default_web_client_id,@string/google_app_id,@string/google_api_key,@string/gcm_defaultSenderId,@string/project_id,@string/google_storage_bucket" />

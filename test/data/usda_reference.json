@@ -1,0 +1,931 @@
+{
+ "potato": {
+  "fdc": 170026,
+  "usda": 77,
+  "status": "ok",
+  "protein": 2.05,
+  "fat": 0.09,
+  "carbs": 17.5,
+  "food": "Potatoes, flesh and skin, raw"
+ },
+ "onion": {
+  "fdc": 170000,
+  "usda": 40,
+  "status": "ok",
+  "protein": 1.1,
+  "fat": 0.1,
+  "carbs": 9.34,
+  "food": "Onions, raw"
+ },
+ "carrot": {
+  "fdc": 170393,
+  "usda": 41,
+  "status": "ok",
+  "protein": 0.93,
+  "fat": 0.24,
+  "carbs": 9.58,
+  "food": "Carrots, raw"
+ },
+ "beet": {
+  "fdc": 169145,
+  "usda": 43,
+  "status": "ok",
+  "protein": 1.61,
+  "fat": 0.17,
+  "carbs": 9.56,
+  "food": "Beets, raw"
+ },
+ "cabbage": {
+  "fdc": 169975,
+  "usda": 25,
+  "status": "ok",
+  "protein": 1.28,
+  "fat": 0.1,
+  "carbs": 5.8,
+  "food": "Cabbage, raw"
+ },
+ "tomato": {
+  "fdc": 170457,
+  "usda": 18,
+  "status": "ok",
+  "protein": 0.88,
+  "fat": 0.2,
+  "carbs": 3.89,
+  "food": "Tomatoes, red, ripe, raw, year round average"
+ },
+ "cucumber": {
+  "fdc": 168409,
+  "usda": 15,
+  "status": "ok",
+  "protein": 0.65,
+  "fat": 0.11,
+  "carbs": 3.63,
+  "food": "Cucumber, with peel, raw"
+ },
+ "bell_pepper": {
+  "fdc": 170108,
+  "usda": 26,
+  "status": "ok",
+  "protein": 0.99,
+  "fat": 0.3,
+  "carbs": 6.03,
+  "food": "Peppers, sweet, red, raw"
+ },
+ "garlic": {
+  "fdc": 169230,
+  "usda": 149,
+  "status": "ok",
+  "protein": 6.36,
+  "fat": 0.5,
+  "carbs": 33.1,
+  "food": "Garlic, raw"
+ },
+ "dill": {
+  "fdc": 172233,
+  "usda": 43,
+  "status": "ok",
+  "protein": 3.46,
+  "fat": 1.12,
+  "carbs": 7.02,
+  "food": "Dill weed, fresh"
+ },
+ "parsley": {
+  "fdc": 170416,
+  "usda": 36,
+  "status": "ok",
+  "protein": 2.97,
+  "fat": 0.79,
+  "carbs": 6.33,
+  "food": "Parsley, fresh"
+ },
+ "mushrooms": {
+  "fdc": 169251,
+  "usda": 22,
+  "status": "ok",
+  "protein": 3.09,
+  "fat": 0.34,
+  "carbs": 3.26,
+  "food": "Mushrooms, white, raw"
+ },
+ "zucchini": {
+  "fdc": 169291,
+  "usda": 17,
+  "status": "ok",
+  "protein": 1.21,
+  "fat": 0.32,
+  "carbs": 3.11,
+  "food": "Squash, summer, zucchini, includes skin, raw"
+ },
+ "apple": {
+  "fdc": 171688,
+  "usda": 52,
+  "status": "ok",
+  "protein": 0.26,
+  "fat": 0.17,
+  "carbs": 13.8,
+  "food": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+ },
+ "lemon": {
+  "fdc": 167746,
+  "usda": 29,
+  "status": "ok",
+  "protein": 1.1,
+  "fat": 0.3,
+  "carbs": 9.32,
+  "food": "Lemons, raw, without peel"
+ },
+ "banana": {
+  "fdc": 173944,
+  "usda": 89,
+  "status": "ok",
+  "protein": 1.09,
+  "fat": 0.33,
+  "carbs": 22.8,
+  "food": "Bananas, raw"
+ },
+ "milk": {
+  "fdc": 171265,
+  "usda": 61,
+  "status": "ok",
+  "protein": 3.15,
+  "fat": 3.25,
+  "carbs": 4.8,
+  "food": "Milk, whole, 3.25% milkfat, with added vitamin D"
+ },
+ "kefir": {
+  "fdc": 170904,
+  "usda": 43,
+  "status": "varies",
+  "protein": 3.79,
+  "fat": 1.02,
+  "carbs": 4.77,
+  "food": "Kefir, lowfat, plain, LIFEWAY"
+ },
+ "sour_cream": {
+  "fdc": 171257,
+  "usda": 198,
+  "status": "ok",
+  "protein": 2.44,
+  "fat": 19.4,
+  "carbs": 4.63,
+  "food": "Cream, sour, cultured"
+ },
+ "butter": {
+  "fdc": 173410,
+  "usda": 717,
+  "status": "ok",
+  "protein": 0.85,
+  "fat": 81.1,
+  "carbs": 0.06,
+  "food": "Butter, salted"
+ },
+ "cheese": {
+  "fdc": 171241,
+  "usda": 356,
+  "status": "ok",
+  "protein": 24.9,
+  "fat": 27.4,
+  "carbs": 2.22,
+  "food": "Cheese, gouda"
+ },
+ "cottage_cheese": {
+  "fdc": 172179,
+  "usda": 98,
+  "status": "varies",
+  "protein": 11.1,
+  "fat": 4.3,
+  "carbs": 3.38,
+  "food": "Cheese, cottage, creamed, large or small curd"
+ },
+ "egg": {
+  "fdc": 171287,
+  "usda": 143,
+  "status": "ok",
+  "protein": 12.6,
+  "fat": 9.51,
+  "carbs": 0.72,
+  "food": "Egg, whole, raw, fresh"
+ },
+ "chicken_fillet": {
+  "fdc": 173627,
+  "usda": 121,
+  "status": "varies",
+  "protein": 19.7,
+  "fat": 4.12,
+  "carbs": 0,
+  "food": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+  "labelFat": 12.6
+ },
+ "minced_meat": {
+  "fdc": 174036,
+  "usda": 254,
+  "status": "ok",
+  "protein": 17.2,
+  "fat": 20,
+  "carbs": 0,
+  "food": "Beef, ground, 80% lean meat / 20% fat, raw"
+ },
+ "pork": {
+  "fdc": 167843,
+  "usda": 236,
+  "status": "ok",
+  "protein": 17.2,
+  "fat": 18,
+  "carbs": 0,
+  "food": "Pork, fresh, shoulder, whole, separable lean and fat, raw"
+ },
+ "hake": {
+  "fdc": 173713,
+  "usda": 90,
+  "status": "ok",
+  "protein": 18.3,
+  "fat": 1.31,
+  "carbs": 0,
+  "food": "Fish, whiting, mixed species, raw"
+ },
+ "rice": {
+  "fdc": 169756,
+  "usda": 365,
+  "status": "ok",
+  "protein": 7.13,
+  "fat": 0.66,
+  "carbs": 80,
+  "food": "Rice, white, long-grain, regular, raw, unenriched"
+ },
+ "buckwheat": {
+  "fdc": 170685,
+  "usda": 346,
+  "status": "ok",
+  "protein": 11.7,
+  "fat": 2.71,
+  "carbs": 75,
+  "food": "Buckwheat groats, roasted, dry"
+ },
+ "pasta": {
+  "fdc": 169736,
+  "usda": 371,
+  "status": "ok",
+  "protein": 13,
+  "fat": 1.51,
+  "carbs": 74.7,
+  "food": "Pasta, dry, enriched"
+ },
+ "oats": {
+  "fdc": 173904,
+  "usda": 379,
+  "status": "ok",
+  "protein": 13.2,
+  "fat": 6.52,
+  "carbs": 67.7,
+  "food": "Cereals, oats, regular and quick, not fortified, dry"
+ },
+ "flour": {
+  "fdc": 169761,
+  "usda": 364,
+  "status": "ok",
+  "protein": 10.3,
+  "fat": 0.98,
+  "carbs": 76.3,
+  "food": "Wheat flour, white, all-purpose, unenriched"
+ },
+ "sugar": {
+  "fdc": 169655,
+  "usda": 387,
+  "status": "ok",
+  "protein": 0,
+  "fat": 0,
+  "carbs": 100,
+  "food": "Sugars, granulated"
+ },
+ "salt": {
+  "fdc": 173468,
+  "usda": 0,
+  "status": "ok",
+  "protein": 0,
+  "fat": 0,
+  "carbs": 0,
+  "food": "Salt, table"
+ },
+ "black_pepper": {
+  "fdc": 170931,
+  "usda": 251,
+  "status": "ok",
+  "protein": 10.4,
+  "fat": 3.26,
+  "carbs": 64,
+  "food": "Spices, pepper, black"
+ },
+ "sunflower_oil": {
+  "fdc": 171025,
+  "usda": 884,
+  "status": "ok",
+  "protein": 0,
+  "fat": 100,
+  "carbs": 0,
+  "food": "Oil, sunflower, linoleic, (approx. 65%)"
+ },
+ "tomato_paste": {
+  "fdc": 170459,
+  "usda": 82,
+  "status": "ok",
+  "protein": 4.32,
+  "fat": 0.47,
+  "carbs": 18.9,
+  "food": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)"
+ },
+ "canned_beans": {
+  "fdc": 173741,
+  "usda": 84,
+  "status": "ok",
+  "protein": 5.22,
+  "fat": 0.6,
+  "carbs": 14.5,
+  "food": "Beans, kidney, all types, mature seeds, canned"
+ },
+ "canned_corn": {
+  "fdc": 169216,
+  "usda": 79,
+  "status": "ok",
+  "protein": 2.41,
+  "fat": 0.5,
+  "carbs": 19.4,
+  "food": "Corn, sweet, yellow, canned, vacuum pack, regular pack"
+ },
+ "lentils": {
+  "fdc": 174284,
+  "usda": 358,
+  "status": "ok",
+  "protein": 23.9,
+  "fat": 2.17,
+  "carbs": 63.1,
+  "food": "Lentils, pink or red, raw"
+ },
+ "bay_leaf": {
+  "fdc": 170917,
+  "usda": 313,
+  "status": "ok",
+  "protein": 7.61,
+  "fat": 8.36,
+  "carbs": 75,
+  "food": "Spices, bay leaf"
+ },
+ "baking_powder": {
+  "fdc": 172803,
+  "usda": 53,
+  "status": "ok",
+  "protein": 0,
+  "fat": 0,
+  "carbs": 27.7,
+  "food": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+ },
+ "bread": {
+  "fdc": 174924,
+  "usda": 266,
+  "status": "ok",
+  "protein": 8.85,
+  "fat": 3.33,
+  "carbs": 49.4,
+  "food": "Bread, white, commercially prepared (includes soft bread crumbs)"
+ },
+ "frozen_peas": {
+  "fdc": 170016,
+  "usda": 77,
+  "status": "ok",
+  "protein": 5.22,
+  "fat": 0.4,
+  "carbs": 13.6,
+  "food": "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)"
+ },
+ "burger_bun": {
+  "fdc": 172796,
+  "usda": 279,
+  "status": "ok",
+  "protein": 9.77,
+  "fat": 3.91,
+  "carbs": 50.1,
+  "food": "Rolls, hamburger or hotdog, plain"
+ },
+ "lettuce": {
+  "fdc": 169249,
+  "usda": 15,
+  "status": "ok",
+  "protein": 1.36,
+  "fat": 0.15,
+  "carbs": 2.87,
+  "food": "Lettuce, green leaf, raw"
+ },
+ "ginger": {
+  "fdc": 169231,
+  "usda": 80,
+  "status": "ok",
+  "protein": 1.82,
+  "fat": 0.75,
+  "carbs": 17.8,
+  "food": "Ginger root, raw"
+ },
+ "soy_sauce": {
+  "fdc": 174277,
+  "usda": 53,
+  "status": "ok",
+  "protein": 8.14,
+  "fat": 0.57,
+  "carbs": 4.93,
+  "food": "Soy sauce made from soy and wheat (shoyu)"
+ },
+ "egg_noodles": {
+  "fdc": 169731,
+  "usda": 384,
+  "status": "ok",
+  "protein": 14.2,
+  "fat": 4.44,
+  "carbs": 71.3,
+  "food": "Noodles, egg, dry, enriched"
+ },
+ "cornstarch": {
+  "fdc": 169698,
+  "usda": 381,
+  "status": "ok",
+  "protein": 0.26,
+  "fat": 0.05,
+  "carbs": 91.3,
+  "food": "Cornstarch"
+ },
+ "honey": {
+  "fdc": 169640,
+  "usda": 304,
+  "status": "ok",
+  "protein": 0.3,
+  "fat": 0,
+  "carbs": 82.4,
+  "food": "Honey"
+ },
+ "sausages": {
+  "fdc": 172964,
+  "usda": 269,
+  "status": "ok",
+  "protein": 12.8,
+  "fat": 23.7,
+  "carbs": 0.28,
+  "food": "Frankfurter, pork"
+ },
+ "boiled_sausage": {
+  "fdc": 173856,
+  "usda": 247,
+  "status": "ok",
+  "protein": 15.3,
+  "fat": 19.9,
+  "carbs": 0.73,
+  "food": "Bologna, pork"
+ },
+ "ham": {
+  "fdc": 173864,
+  "usda": 164,
+  "status": "varies",
+  "protein": 16.6,
+  "fat": 8.8,
+  "carbs": 3.63,
+  "food": "Ham, sliced, regular (approximately 11% fat)"
+ },
+ "bacon": {
+  "fdc": 168277,
+  "usda": 393,
+  "status": "ok",
+  "protein": 13.7,
+  "fat": 37.1,
+  "carbs": 0,
+  "food": "Pork, cured, bacon, unprepared"
+ },
+ "chicken_breast": {
+  "fdc": 171077,
+  "usda": 120,
+  "status": "ok",
+  "protein": 22.5,
+  "fat": 2.62,
+  "carbs": 0,
+  "food": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+ },
+ "chicken_drumsticks": {
+  "fdc": 172373,
+  "usda": 161,
+  "status": "ok",
+  "protein": 18.1,
+  "fat": 9.2,
+  "carbs": 0.11,
+  "food": "Chicken, broilers or fryers, drumstick, meat and skin, raw"
+ },
+ "beef": {
+  "fdc": 169534,
+  "usda": 173,
+  "status": "ok",
+  "protein": 22.2,
+  "fat": 8.67,
+  "carbs": 0,
+  "food": "Beef, round, top round, separable lean and fat, trimmed to 1/8\" fat, prime, raw"
+ },
+ "chicken_liver": {
+  "fdc": 171060,
+  "usda": 119,
+  "status": "fixed",
+  "protein": 16.9,
+  "fat": 4.83,
+  "carbs": 0.73,
+  "food": "Chicken, liver, all classes, raw"
+ },
+ "crab_sticks": {
+  "fdc": 174203,
+  "usda": 95,
+  "status": "ok",
+  "protein": 7.62,
+  "fat": 0.46,
+  "carbs": 15,
+  "food": "Crustaceans, crab, alaska king, imitation, made from surimi"
+ },
+ "tuna": {
+  "fdc": 171986,
+  "usda": 116,
+  "status": "ok",
+  "protein": 25.5,
+  "fat": 0.82,
+  "carbs": 0,
+  "food": "Fish, tuna, light, canned in water, without salt, drained solids"
+ },
+ "herring": {
+  "fdc": 173668,
+  "usda": 217,
+  "status": "varies",
+  "protein": 24.6,
+  "fat": 12.4,
+  "carbs": 0,
+  "food": "Fish, herring, Atlantic, kippered"
+ },
+ "yogurt": {
+  "fdc": 171284,
+  "usda": 61,
+  "status": "ok",
+  "protein": 3.47,
+  "fat": 3.25,
+  "carbs": 4.66,
+  "food": "Yogurt, plain, whole milk"
+ },
+ "cream": {
+  "fdc": 171255,
+  "usda": 131,
+  "status": "varies",
+  "protein": 3.13,
+  "fat": 11.5,
+  "carbs": 4.3,
+  "food": "Cream, fluid, half and half"
+ },
+ "mozzarella": {
+  "fdc": 170847,
+  "usda": 254,
+  "status": "ok",
+  "protein": 24.3,
+  "fat": 15.9,
+  "carbs": 2.77,
+  "food": "Cheese, mozzarella, part skim milk"
+ },
+ "brynza": {
+  "fdc": 173420,
+  "usda": 265,
+  "status": "ok",
+  "protein": 14.2,
+  "fat": 21.5,
+  "carbs": 3.88,
+  "food": "Cheese, feta"
+ },
+ "processed_cheese": {
+  "fdc": 171254,
+  "usda": 290,
+  "status": "varies",
+  "protein": 16.4,
+  "fat": 21.2,
+  "carbs": 8.73,
+  "food": "Cheese spread, pasteurized process, American"
+ },
+ "mayonnaise": {
+  "fdc": 171009,
+  "usda": 680,
+  "status": "varies",
+  "protein": 0.96,
+  "fat": 74.8,
+  "carbs": 0.57,
+  "food": "Salad dressing, mayonnaise, regular"
+ },
+ "semolina": {
+  "fdc": 169715,
+  "usda": 360,
+  "status": "ok",
+  "protein": 12.7,
+  "fat": 1.05,
+  "carbs": 72.8,
+  "food": "Semolina, enriched"
+ },
+ "millet": {
+  "fdc": 169702,
+  "usda": 378,
+  "status": "ok",
+  "protein": 11,
+  "fat": 4.22,
+  "carbs": 72.8,
+  "food": "Millet, raw"
+ },
+ "pearl_barley": {
+  "fdc": 170284,
+  "usda": 352,
+  "status": "ok",
+  "protein": 9.91,
+  "fat": 1.16,
+  "carbs": 77.7,
+  "food": "Barley, pearled, raw"
+ },
+ "breadcrumbs": {
+  "fdc": 174928,
+  "usda": 395,
+  "status": "ok",
+  "protein": 13.4,
+  "fat": 5.3,
+  "carbs": 72,
+  "food": "Bread, crumbs, dry, grated, plain"
+ },
+ "vinegar": {
+  "fdc": 172237,
+  "usda": 18,
+  "status": "ok",
+  "protein": 0,
+  "fat": 0,
+  "carbs": 0.04,
+  "food": "Vinegar, distilled"
+ },
+ "mustard": {
+  "fdc": 172234,
+  "usda": 60,
+  "status": "varies",
+  "protein": 3.74,
+  "fat": 3.34,
+  "carbs": 5.83,
+  "food": "Mustard, prepared, yellow"
+ },
+ "ketchup": {
+  "fdc": 168556,
+  "usda": 101,
+  "status": "varies",
+  "protein": 1.04,
+  "fat": 0.1,
+  "carbs": 27.4,
+  "food": "Catsup"
+ },
+ "pickled_cucumbers": {
+  "fdc": 168558,
+  "usda": 12,
+  "status": "ok",
+  "protein": 0.5,
+  "fat": 0.3,
+  "carbs": 2.41,
+  "food": "Pickles, cucumber, dill or kosher dill"
+ },
+ "green_peas": {
+  "fdc": 170421,
+  "usda": 58,
+  "status": "ok",
+  "protein": 3.01,
+  "fat": 0.48,
+  "carbs": 10.6,
+  "food": "Peas, green, canned, regular pack, solids and liquids"
+ },
+ "chickpeas": {
+  "fdc": 173800,
+  "usda": 139,
+  "status": "varies",
+  "protein": 7.05,
+  "fat": 2.77,
+  "carbs": 22.5,
+  "food": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids"
+ },
+ "yeast": {
+  "fdc": 175043,
+  "usda": 325,
+  "status": "ok",
+  "protein": 40.4,
+  "fat": 7.61,
+  "carbs": 41.2,
+  "food": "Leavening agents, yeast, baker's, active dry"
+ },
+ "cocoa": {
+  "fdc": 169593,
+  "usda": 228,
+  "status": "fixed",
+  "protein": 19.6,
+  "fat": 13.7,
+  "carbs": 57.9,
+  "food": "Cocoa, dry powder, unsweetened"
+ },
+ "cinnamon": {
+  "fdc": 171320,
+  "usda": 247,
+  "status": "ok",
+  "protein": 3.99,
+  "fat": 1.24,
+  "carbs": 80.6,
+  "food": "Spices, cinnamon, ground"
+ },
+ "paprika": {
+  "fdc": 171329,
+  "usda": 282,
+  "status": "ok",
+  "protein": 14.1,
+  "fat": 12.9,
+  "carbs": 54,
+  "food": "Spices, paprika"
+ },
+ "raisins": {
+  "fdc": 168165,
+  "usda": 299,
+  "status": "ok",
+  "protein": 3.3,
+  "fat": 0.25,
+  "carbs": 79.3,
+  "food": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+ },
+ "walnuts": {
+  "fdc": 170187,
+  "usda": 654,
+  "status": "ok",
+  "protein": 15.2,
+  "fat": 65.2,
+  "carbs": 13.7,
+  "food": "Nuts, walnuts, english"
+ },
+ "jam": {
+  "fdc": 169641,
+  "usda": 278,
+  "status": "varies",
+  "protein": 0.37,
+  "fat": 0.07,
+  "carbs": 68.9,
+  "food": "Jams and preserves"
+ },
+ "lavash": {
+  "fdc": 174915,
+  "usda": 275,
+  "status": "ok",
+  "protein": 9.1,
+  "fat": 1.2,
+  "carbs": 55.7,
+  "food": "Bread, pita, white, enriched"
+ },
+ "toast_bread": {
+  "fdc": 174924,
+  "usda": 266,
+  "status": "ok",
+  "protein": 8.85,
+  "fat": 3.33,
+  "carbs": 49.4,
+  "food": "Bread, white, commercially prepared (includes soft bread crumbs)"
+ },
+ "baguette": {
+  "fdc": 172675,
+  "usda": 272,
+  "status": "ok",
+  "protein": 10.8,
+  "fat": 2.42,
+  "carbs": 51.9,
+  "food": "Bread, french or vienna (includes sourdough)"
+ },
+ "cauliflower": {
+  "fdc": 169986,
+  "usda": 25,
+  "status": "ok",
+  "protein": 1.92,
+  "fat": 0.28,
+  "carbs": 4.97,
+  "food": "Cauliflower, raw"
+ },
+ "broccoli": {
+  "fdc": 170379,
+  "usda": 34,
+  "status": "ok",
+  "protein": 2.82,
+  "fat": 0.37,
+  "carbs": 6.64,
+  "food": "Broccoli, raw"
+ },
+ "eggplant": {
+  "fdc": 169228,
+  "usda": 25,
+  "status": "ok",
+  "protein": 0.98,
+  "fat": 0.18,
+  "carbs": 5.88,
+  "food": "Eggplant, raw"
+ },
+ "pumpkin": {
+  "fdc": 168448,
+  "usda": 26,
+  "status": "ok",
+  "protein": 1,
+  "fat": 0.1,
+  "carbs": 6.5,
+  "food": "Pumpkin, raw"
+ },
+ "radish": {
+  "fdc": 169276,
+  "usda": 16,
+  "status": "ok",
+  "protein": 0.68,
+  "fat": 0.1,
+  "carbs": 3.4,
+  "food": "Radishes, raw"
+ },
+ "spring_onion": {
+  "fdc": 170005,
+  "usda": 32,
+  "status": "fixed",
+  "protein": 1.83,
+  "fat": 0.19,
+  "carbs": 7.34,
+  "food": "Onions, spring or scallions (includes tops and bulb), raw"
+ },
+ "frozen_berries": {
+  "fdc": 173950,
+  "usda": 51,
+  "status": "varies",
+  "protein": 0.42,
+  "fat": 0.64,
+  "carbs": 12.2,
+  "food": "Blueberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)"
+ },
+ "tortilla": {
+  "fdc": 167535,
+  "usda": 297,
+  "status": "ok",
+  "protein": 8.01,
+  "fat": 7.58,
+  "carbs": 49.3,
+  "food": "Tortillas, ready-to-bake or -fry, flour, shelf stable"
+ },
+ "curry_powder": {
+  "fdc": 170924,
+  "usda": 325,
+  "status": "ok",
+  "protein": 14.3,
+  "fat": 14,
+  "carbs": 55.8,
+  "food": "Spices, curry powder"
+ },
+ "lasagna_sheets": {
+  "fdc": 169736,
+  "usda": 371,
+  "status": "ok",
+  "protein": 13,
+  "fat": 1.51,
+  "carbs": 74.7,
+  "food": "Pasta, dry, enriched"
+ },
+ "feta": {
+  "fdc": 173420,
+  "usda": 265,
+  "status": "ok",
+  "protein": 14.2,
+  "fat": 21.5,
+  "carbs": 3.88,
+  "food": "Cheese, feta"
+ },
+ "chili_flakes": {
+  "fdc": 170932,
+  "usda": 318,
+  "status": "ok",
+  "protein": 12,
+  "fat": 17.3,
+  "carbs": 56.6,
+  "food": "Spices, pepper, red or cayenne"
+ },
+ "ladyfingers": {
+  "fdc": 172821,
+  "usda": 363,
+  "status": "ok",
+  "protein": 10.6,
+  "fat": 9.1,
+  "carbs": 59.7,
+  "food": "Cookies, ladyfingers, without lemon juice and rind"
+ },
+ "rice_paper": {
+  "fdc": 2708166,
+  "usda": 323,
+  "status": "ok",
+  "protein": null,
+  "fat": null,
+  "carbs": null,
+  "food": null,
+  "macrosNote": "fdc 2708166 is from Survey (FNDDS), not SR Legacy or Foundation; no macros"
+ },
+ "instant_noodles": {
+  "fdc": 171177,
+  "usda": 440,
+  "status": "ok",
+  "protein": 10.2,
+  "fat": 17.6,
+  "carbs": 60.3,
+  "food": "Soup, ramen noodle, any flavor, dry"
+ }
+}

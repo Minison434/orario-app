@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Name of the notification channel, shown in the system settings. -->
+    <string name="timer_channel_name">Таймер готування</string>
+    <!-- Home-screen widget with the things still to buy. -->
+    <string name="widget_title">Купити</string>
+    <string name="widget_title_count">Купити · %1$d</string>
+    <string name="widget_more">ще %1$d</string>
+    <string name="widget_all_bought">Усе куплено</string>
+    <string name="widget_no_plan">Плану ще немає</string>
+    <string name="widget_no_data">Відкрийте Orario, щоб скласти список</string>
+    <string name="widget_description">Що ще треба купити за планом</string>
+    <!-- Example list in the system widget picker. -->
+    <string name="widget_preview_title">Купити · 5</string>
+    <string name="widget_preview_potato">Картопля</string>
+    <string name="widget_preview_potato_amount">700 г</string>
+    <string name="widget_preview_carrot">Морква</string>
+    <string name="widget_preview_carrot_amount">300 г</string>
+    <string name="widget_preview_milk">Молоко</string>
+    <string name="widget_preview_milk_amount">1 л</string>
+    <string name="widget_preview_eggs">Яйця</string>
+    <string name="widget_preview_eggs_amount">10 шт.</string>
+    <string name="widget_preview_bread">Хліб</string>
+    <string name="widget_preview_bread_amount">330 г</string>
+</resources>

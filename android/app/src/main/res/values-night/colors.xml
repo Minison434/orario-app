@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget; the same colours as the app theme (lib/core/theme). -->
+<resources>
+    <color name="widget_background">#FF1A1E17</color>
+    <color name="widget_text">#FFECEFE5</color>
+    <color name="widget_text_quiet">#FFA8B2A5</color>
+    <color name="widget_accent">#FF8DD493</color>
+    <!-- Launch screen and the window behind Flutter. -->
+    <color name="launch_background">#FF11140F</color>
+    <!-- Background of the adaptive launcher icon. -->
+    <color name="ic_launcher_background">#FF1F4D2B</color>
+</resources>
