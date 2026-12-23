@@ -108,7 +108,7 @@ For the prod flavor the package is `com.example.my_app`. The package id is a pla
 
 Proprietary software. All rights reserved. Copyright 2026 ФОП Ліщенко В.В.
 
-You can read the code. You cannot copy, change, distribute or sell it without written permission. GitHub's terms let other GitHub users view and fork this repository inside GitHub.
+You can read the code. You cannot copy, change, distribute or sell it, or use it to make a profit, without written permission. GitHub's terms let other GitHub users view and fork this repository inside GitHub.
 
 See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY.md](THIRD-PARTY.md).
 
