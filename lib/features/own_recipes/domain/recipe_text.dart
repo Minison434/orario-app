@@ -1,4 +1,5 @@
 import '../../../core/units/quantity.dart';
+import 'cooking_verbs.dart';
 import 'ingredient_line.dart';
 import 'own_recipe.dart';
 
@@ -355,21 +356,6 @@ List<String> withWaterStep(List<String> steps, List<String> amounts, List<String
 /// "1. Змішайте" or "- Змішайте" becomes "Змішайте".
 String _stripStepMarker(String line) => line.replaceFirst(RegExp(r'^(?:\d+[.)]|[-•*–—])\s*'), '').trim();
 
-/// Cooking verbs in the imperative, as recipe steps write them.
-const _imperatives = {
-  'змішайте', 'перемішайте', 'вимішайте', 'замішайте', 'розмішайте', 'наріжте', 'поріжте', 'розріжте', 'надріжте',
-  'обріжте', 'поставте', 'відставте', 'залиште', 'відваріть', 'зваріть', 'варіть', 'проваріть', 'доваріть',
-  'додайте', 'покладіть', 'викладіть', 'кладіть', 'перекладіть', 'складіть', 'влийте', 'залийте', 'налийте',
-  'злийте', 'полийте', 'підсмажте', 'обсмажте', 'смажте', 'посмажте', 'запечіть', 'запікайте', 'випікайте', 'печіть',
-  'тушкуйте', 'протушкуйте', 'потушкуйте', 'збийте', 'збивайте', 'натріть', 'почистіть', 'очистіть', 'помийте',
-  'промийте', 'вимийте', 'посоліть', 'поперчіть', 'приправте', 'подавайте', 'подайте', 'накрийте', 'посипте',
-  'посипайте', 'змастіть', 'розігрійте', 'нагрійте', 'доведіть', 'зніміть', 'візьміть', 'розтопіть', 'розведіть',
-  'всипте', 'насипте', 'висипте', 'замочіть', 'охолодіть', 'остудіть', 'сформуйте', 'розкачайте', 'замісіть',
-  'вимісіть', 'подрібніть', 'розімніть', 'пасеруйте', 'спасеруйте', 'процідіть', 'відкиньте', 'киньте', 'вбийте',
-  'збризніть', 'прикрасьте', "з'єднайте", 'наповніть', 'розподіліть', 'увімкніть', 'готуйте', 'приготуйте',
-  'перенесіть', 'дістаньте', 'вийміть', 'зачекайте', 'посічіть', 'покришіть', 'відбийте', 'замаринуйте', 'маринуйте',
-};
-
 /// "1." or "2)" of a step; in front of another number it is a mark of an ingredient list.
 final _stepNumber = RegExp(r'^\d+[.)](?!\s*(?:\d|½))');
 
@@ -390,7 +376,7 @@ bool _looksLikeStep(String line) {
 /// so an ingredient line that ends with a period is still an ingredient.
 bool _isStepByWords(String line) => _stepNumber.hasMatch(line) || _hasImperative(line);
 
-bool _hasImperative(String line) => _normalize(line).split(' ').any(_imperatives.contains);
+bool _hasImperative(String line) => _normalize(line).split(' ').any(cookingImperatives.contains);
 
 /// Whether an ingredient line comes at [from] or later, before a header of the steps.
 bool _ingredientFollows(List<String> lines, int from) {

@@ -1,3 +1,5 @@
+import 'cooking_verbs.dart';
+
 /// One ingredient line found in pasted text.
 class ParsedLine {
   const ParsedLine({required this.name, required this.amount, required this.unit});
@@ -218,14 +220,15 @@ ParsedLine? _build(String name, double amount, String unit) {
 ParsedLine? parseIngredientLine(String line) {
   try {
     var text = line.replaceAll(RegExp(r'\s+'), ' ').trim();
-    // List markers: bullets and dashes, and "1." or "2)" in front of another number.
+    // List markers: bullets and dashes, and "1." or "2)" of a numbered list.
     // A bare "-5 г" is a negative number, not a bullet: a dash is a marker only before a space.
     if (RegExp(r'^[-–—]\d').hasMatch(text)) return null;
     text = text.replaceFirst(RegExp(r'^[-•*–—]\s*'), '');
-    text = text.replaceFirst(RegExp(r'^\d+[.)]\s+(?=\d|½)'), '');
+    final name = text.replaceFirst(RegExp(r'^\d+[.)]\s+'), '');
+    // "2. Смажте по 2 хвилини" and "1. Додати олію 2 ст. л." are numbered steps, not ingredients.
+    if (name != text && !RegExp(r'^[\d½]').hasMatch(name) && hasCookingVerb(name)) return null;
+    text = name;
     if (text.isEmpty) return null;
-    // "2. Смажте по 2 хвилини" is a numbered step, not an ingredient.
-    if (RegExp(r'^\d+[.)]\s').hasMatch(text)) return null;
 
     // 1. Amount first: "200 г борошна", "3 яйця".
     final first = _numberAtStart(text);
